@@ -4,7 +4,7 @@ Peel Engine runs a direct vendor Streamable HTTP MCP server at `https://peelengi
 
 ## Claude Code CLI
 
-Add the server anonymously (for discovery, search, comparison, and permanent free samples `postiz`, `indexsy`, `manifest`):
+Add the server anonymously (for discovery, search, comparison, and permanent open-access dossiers `postiz`, `indexsy`, `manifest`):
 
 ```bash
 claude mcp add --transport http peel-engine https://peelengine.com/mcp

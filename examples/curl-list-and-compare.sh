@@ -4,7 +4,7 @@ set -euo pipefail
 ENDPOINT="${PEEL_MCP_URL:-https://peelengine.com/mcp}"
 PROTOCOL="2025-11-25"
 
-echo "1) Listing permanent free sample dossiers (0 quota deducted)..."
+echo "1) Listing permanent open-access dossiers (0 quota deducted)..."
 curl -sS -X POST "$ENDPOINT" \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
@@ -20,7 +20,7 @@ curl -sS -X POST "$ENDPOINT" \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"compare_reports","arguments":{"slugs":["indexsy","seo-stack"],"lang":"en"}}}'
 echo ""
 
-echo "3) Fetching permanent free sample dossier (postiz)..."
+echo "3) Fetching permanent open-access dossier (postiz)..."
 curl -sS -X POST "$ENDPOINT" \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json, text/event-stream' \
