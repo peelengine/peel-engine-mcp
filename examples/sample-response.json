@@ -1,0 +1,68 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "structuredContent": {
+      "lang": "en",
+      "comparedSlugs": [
+        "indexsy",
+        "seo-stack"
+      ],
+      "dimensions": [
+        "revenueOrFunding",
+        "trafficAndDr",
+        "ecoSignal",
+        "businessModel",
+        "rating",
+        "evidenceTags"
+      ],
+      "matrix": [
+        {
+          "slug": "indexsy",
+          "companyName": "Indexsy",
+          "domain": "indexsy.com",
+          "scene": "product-peel",
+          "asOf": "2026-12-26",
+          "revenueOrFunding": "$121,016 / 30d",
+          "trafficAndDr": "32.1K / mo · DR 70",
+          "ecoSignal": "21 active subscriptions · $31,162 MRR",
+          "rating": "A",
+          "evidenceTags": [
+            "fact",
+            "estimate",
+            "inference"
+          ],
+          "freeToday": true
+        },
+        {
+          "slug": "seo-stack",
+          "companyName": "SEO STACK",
+          "domain": "seo-stack.io",
+          "scene": "product-peel",
+          "asOf": "2026-12-29",
+          "revenueOrFunding": "$23,925 / 30d",
+          "trafficAndDr": "21.4K / mo · DR 49",
+          "ecoSignal": "$20,114 MRR",
+          "rating": "A",
+          "evidenceTags": [
+            "fact",
+            "estimate",
+            "inference"
+          ],
+          "freeToday": false
+        }
+      ]
+    },
+    "_meta": {
+      "quota": {
+        "tier": "anonymous",
+        "monthlyUsed": 1,
+        "monthlyLimit": 600,
+        "dailyUsed": 1,
+        "dailyLimit": 20,
+        "perMinuteLimit": 20,
+        "deduplicated": false
+      }
+    }
+  }
+}
