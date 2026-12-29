@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.peelengine/peel-engine-mcp",
   "title": "Peel Engine MCP Server",
-  "description": "Bilingual SaaS revenue teardowns (Product Peel) and primary-market VC startup dossiers (VC Radar) with 4-grade evidence attribution, fixed snapshot dates, and off-site developer telemetry.",
+  "description": "Bilingual SaaS revenue teardowns & VC startup dossiers with 4-grade evidence & dev signals.",
   "version": "1.4.1",
   "websiteUrl": "https://peelengine.com/",
   "repository": {
