@@ -18,7 +18,7 @@ This public documentation repository hosts the integration specs, registry metad
   - `Content-Type: application/json`
   - `Accept: application/json, text/event-stream`
   - `MCP-Protocol-Version: 2025-11-25`
-- **Authentication**: Optional `Authorization: Bearer <api-key>` (for Starter member archive & quota). Works anonymously with zero account for discovery, search, comparison, permanent free full samples (`postiz`, `indexsy`, `manifest`), and the permanent public layer on all 23 dossiers.
+- **Authentication**: Optional `Authorization: Bearer <api-key>` (free read-only API key created at `https://peelengine.com/account/apikeys` after Google sign-in unlocks full `get_report` across all 23+ dossiers during Early Access under fair-use limits). Works anonymously with zero account for discovery, search, comparison, permanent free full samples (`postiz`, `indexsy`, `manifest`), and the permanent public layer on all 23 dossiers.
 - **Discovery & Docs**:
   - Agent Guide: `https://peelengine.com/agent.md`
   - LLMs Directory: `https://peelengine.com/llms.txt`
@@ -33,13 +33,14 @@ This public documentation repository hosts the integration specs, registry metad
 | --- | --- | --- | --- |
 | `list_reports` | `{ scene?, track?, rating?, onlyFree?, sort?, lang? }` | **0 quota (free discovery)** | Lists indexed Product Peel & VC Radar dossiers with permanent free samples (`postiz`, `indexsy`, `manifest`). |
 | `search_reports` | `{ query, scene?, limit?, lang? }` | 1 query only when matches > 0 | Full-text search across company names, domains, tracks, headlines, and npm/PyPI/Apify/GitHub dark signals. |
-| `get_report` | `{ slug, lang? }` | Same-day UTC deduplicated per slug | Fetches KPIs, 4-grade evidence ledger, dual-device captures, primary sources, and chapters. Locked reports return `upgrade_required` + the permanent public layer with 0 quota deduction. |
+| `get_report` | `{ slug, lang? }` | Same-day UTC deduplicated per slug | Fetches KPIs, 4-grade evidence ledger, dual-device captures, primary sources, and chapters. Unauthenticated calls to non-sample reports return `login_required` + the permanent public layer with 0 quota deduction. |
 | `compare_reports` | `{ slugs: string[], lang? }` (2–3 slugs) | 1 query | Side-by-side matrix across verified revenue/funding, traffic & Ahrefs DR, off-site ecosystem signals, business model, and verification grade. |
 
 ### Quotas (`_meta.quota` returned on every `tools/call`)
 
-- **Anonymous / Free**: `600 / month`, `20 / day`, `20 / minute` — full access to `list_reports`, `search_reports`, `compare_reports`, and permanent free full samples (`postiz`, `indexsy`, `manifest`).
-- **Starter (`$99/year` on `/pricing`)**: `300 / month`, `100 / day`, `30 / minute` — unlocks full chapters on all 23+ bilingual dossiers.
+- **Unauthenticated (Anonymous)**: `150 / month`, `15 / day`, `10 / minute` — full access to `list_reports` (0 quota), `search_reports`, `compare_reports`, and permanent free full samples (`postiz`, `indexsy`, `manifest`).
+- **Free Google API Key (`/account/apikeys` · Early Access)**: `60 / month`, `8 / day`, `6 / minute` — unlocks full structured chapters on all 23+ bilingual dossiers with same-day UTC same-slug deduplication.
+- **Weekly Membership (`$4.90/week` on `/pricing`, cancel anytime)**: `300 / month`, `100 / day`, `30 / minute` — 5× higher read-only MCP quota across all 23+ dossiers plus the daily 08:45 CST dual-brief email.
 - Exceeding limits returns **HTTP 429** (`code: -32029`) with UTC reset timestamps.
 
 ---
